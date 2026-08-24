@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Binder Archive</title>
+
+<style>
+:root{
+  --bg:#0d0d13;
+  --panel:#15141b;
+  --panel-hover:#1c1a23;
+  --ink:#f2ead8;
+  --muted:#a9a092;
+  --gold:#c8a766;
+  --gold-soft:#8f7748;
+  --line:#302c2b;
+
+  --green:#789878;
+  --amber:#c59b55;
+  --grey:#77737c;
+}
+
+*{box-sizing:border-box;}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% 0%, #24202e 0%, transparent 36%),
+    linear-gradient(180deg,#101018 0%,#0b0b10 100%);
+  color:var(--ink);
+  font-family:Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{
+  color:inherit;
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero{
+  position:relative;
+  min-height:520px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+
+  /* Keep the supplied image in the same directory as this HTML */
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7,7,12,.05) 0%,
+      rgba(7,7,12,.08) 50%,
+      rgba(7,7,12,.82) 100%
+    ),
+    url("0dc9c7b6-f723-47e3-870c-42d05cc11744.png");
+
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1000px;
+  padding:4rem 1.5rem 3rem;
+  text-align:center;
+}
+
+.eyebrow{
+  display:inline-block;
+  margin-bottom:1rem;
+  padding:.35rem .8rem;
+  border:1px solid rgba(200,167,102,.35);
+  border-radius:999px;
+  color:#d8c59b;
+  background:rgba(10,10,15,.58);
+  backdrop-filter:blur(8px);
+  font-family:Arial,sans-serif;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  margin:0;
+  color:#ead49a;
+  font-size:clamp(2.5rem,7vw,5.3rem);
+  line-height:.95;
+  letter-spacing:.035em;
+  text-shadow:
+    0 3px 18px rgba(0,0,0,.8),
+    0 1px 1px rgba(0,0,0,.8);
+}
+
+.hero p{
+  max-width:720px;
+  margin:.9rem auto 0;
+  color:#e2d4b4;
+  font-size:clamp(.95rem,2vw,1.15rem);
+  line-height:1.6;
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
+}
+
+/* ---------------- ARCHIVE ---------------- */
+
+.archive{
+  max-width:1000px;
+  margin:0 auto;
+  padding:4.5rem 1.5rem 6rem;
+}
+
+.archive-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:2rem;
+  margin-bottom:2rem;
+  padding-bottom:1.2rem;
+  border-bottom:1px solid var(--line);
+}
+
+.archive-head h2{
+  margin:0;
+  font-size:1.5rem;
+  font-weight:normal;
+  color:#d9c28e;
+}
+
+.archive-count{
+  font-family:Arial,sans-serif;
+  color:var(--muted);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* ---------------- BINDER CARD ---------------- */
+
+.binder-list{
+  display:grid;
+  gap:1rem;
+}
+
+.binder{
+  position:relative;
+  display:grid;
+  grid-template-columns:72px 1fr auto;
+  gap:1.2rem;
+  align-items:center;
+
+  min-height:120px;
+  padding:1.25rem 1.35rem;
+
+  border:1px solid var(--line);
+  border-radius:12px;
+
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.018),transparent),
+    var(--panel);
+
+  text-decoration:none;
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    background .2s ease;
+}
+
+.binder.available:hover{
+  transform:translateY(-3px);
+  background:var(--panel-hover);
+  border-color:#645538;
+}
+
+.binder-number{
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:72px;
+  border:1px solid #51452f;
+  border-radius:5px;
+  color:#d1ba83;
+  background:
+    linear-gradient(145deg,#211d19,#121114);
+  font-size:1.1rem;
+}
+
+.binder-content{
+  min-width:0;
+}
+
+.binder-title-row{
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  flex-wrap:wrap;
+}
+
+.binder-title{
+  margin:0;
+  color:#eee3cd;
+  font-size:clamp(1.2rem,3vw,1.55rem);
+  font-weight:normal;
+  letter-spacing:.025em;
+}
+
+.binder-tagline{
+  margin:.45rem 0 0;
+  color:var(--muted);
+  font-size:.93rem;
+  font-style:italic;
+  line-height:1.5;
+}
+
+/* ---------------- STATUS ---------------- */
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+
+  padding:.3rem .55rem;
+  border-radius:999px;
+
+  font-family:Arial,sans-serif;
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+
+  border:1px solid currentColor;
+}
+
+.status.live{
+  color:#9bb89d;
+  background:rgba(120,152,120,.08);
+}
+
+.status.wip{
+  color:#c7a569;
+  background:rgba(197,155,85,.08);
+}
+
+.status.adjustments{
+  color:#aaa5b0;
+  background:rgba(119,115,124,.08);
+}
+
+/* ---------------- ACTION ---------------- */
+
+.binder-action{
+  min-width:110px;
+  text-align:right;
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.binder.disabled{
+  cursor:default;
+}
+
+.binder.disabled .binder-action{
+  color:#5e5a61;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:3rem 1.5rem 4rem;
+  text-align:center;
+  color:#706a62;
+  font-size:.78rem;
+  line-height:1.7;
+}
+
+footer strong{
+  display:block;
+  margin-bottom:.35rem;
+  color:#a99164;
+  font-weight:normal;
+  letter-spacing:.08em;
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media(max-width:700px){
+
+  .hero{
+    min-height:430px;
+  }
+
+  .archive{
+    padding-top:3rem;
+  }
+
+  .binder{
+    grid-template-columns:48px 1fr;
+  }
+
+  .binder-number{
+    width:42px;
+    height:58px;
+    font-size:.9rem;
+  }
+
+  .binder-action{
+    grid-column:2;
+    text-align:left;
+    margin-top:.2rem;
+  }
+
+  .archive-head{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:.4rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    transition:none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Personal Binder Collection
+    </div>
+
+    <h1>THE BINDER ARCHIVE</h1>
+
+    <p>
+      Curated collections. Questionable criteria.
+      Surprisingly serious documentation.
+    </p>
+
+  </div>
+</header>
+
+
+<main class="archive">
+
+  <div class="archive-head">
+    <h2>Archive Index</h2>
+    <div class="archive-count" id="archive-count"></div>
+  </div>
+
+  <div class="binder-list" id="binder-list"></div>
+
+</main>
+
+
+<footer>
+  <strong>THE BINDER ARCHIVE</strong>
+  A growing collection of unnecessarily well-documented binder ideas.
+</footer>
+
+
+<script>
+
+/*
+  ADD FUTURE BINDERS HERE.
+
+  status:
+  "live"
+  "wip"
+  "adjustments"
+
+  If url is null, the binder will appear disabled.
+*/
+
+const binders = [
+
+  {
+    title: "The Confused Ones",
+    tagline: "No thoughts. Big power.",
+    status: "live",
+    url: "the-confused-ones-interactive-storybook-english.html"
+  },
+
+  {
+    title: "The Unsung Heroes",
+    tagline: "No one thanked them. They did it anyway.",
+    status: "live",
+    url: "the-unsung-heroes-verified.html"
+  },
+
+  {
+    title: "The Sinnoh Wanderers",
+    tagline: "Myths, memories, and things that never really left Sinnoh.",
+    status: "wip",
+    url: null
+  },
+
+  {
+    title: "I Would Eat You",
+    tagline: "Cute. Delicious. Morally complicated.",
+    status: "adjustments",
+    url: null
+  }
+
+];
+
+
+/* ---------- RENDER ---------- */
+
+const list = document.getElementById("binder-list");
+const count = document.getElementById("archive-count");
+
+
+function statusLabel(status){
+
+  const labels = {
+    live: "Available",
+    wip: "Work in progress",
+    adjustments: "Last adjustments"
+  };
+
+  return labels[status] || status;
+}
+
+
+function createBinderCard(binder, index){
+
+  const number = String(index + 1).padStart(2,"0");
+
+  const element = document.createElement(
+    binder.url ? "a" : "div"
+  );
+
+  element.className =
+    "binder " +
+    (binder.url ? "available" : "disabled");
+
+  if(binder.url){
+    element.href = binder.url;
+  }
+
+  element.innerHTML = `
+
+    <div class="binder-number">
+      ${number}
+    </div>
+
+    <div class="binder-content">
+
+      <div class="binder-title-row">
+
+        <h3 class="binder-title">
+          ${binder.title}
+        </h3>
+
+        <span class="status ${binder.status}">
+          ${statusLabel(binder.status)}
+        </span>
+
+      </div>
+
+      <p class="binder-tagline">
+        ${binder.tagline}
+      </p>
+
+    </div>
+
+    <div class="binder-action">
+      ${binder.url ? "Open archive →" : "Coming soon"}
+    </div>
+  `;
+
+  return element;
+}
+
+
+binders.forEach((binder,index)=>{
+  list.appendChild(createBinderCard(binder,index));
+});
+
+
+count.textContent =
+  `${binders.length} documented binders`;
+
+</script>
+
+</body>
+</html>
